@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VantageLabs</title>
+<meta name="description" content="VantageLabs bouwt gespecialiseerde engines die ideeën, locaties en mogelijkheden vertalen naar persoonlijke adviezen die écht bij je passen.">
+<link rel="icon" type="image/png" href="assets/logo-mark-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2b3a;
+    --ink-soft: #4a5868;
+    --muted: #7a8696;
+    --paper: #fffdf8;
+    --paper-2: #fff5e9;
+    --line: #f0e4d4;
+    --coral: #ff7a59;
+    --coral-dark: #e8613f;
+    --sun: #ffb547;
+    --teal: #22b3a2;
+    --teal-soft: #e6f7f4;
+    --sky: #5bb8f5;
+    --sky-soft: #e8f5fe;
+    --lilac: #8f7cf6;
+    --lilac-soft: #f0edff;
+    --radius: 22px;
+    --max: 1180px;
+    --shadow: 0 24px 50px -28px rgba(29,43,58,.28);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.65 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: Montserrat, sans-serif; letter-spacing: -0.02em; margin: 0; }
+  .hl {
+    background: linear-gradient(90deg, var(--coral), var(--sun));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .mark-under { position: relative; white-space: nowrap; }
+  .mark-under::after {
+    content: ""; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .32em; z-index: -1;
+    background: rgba(255,181,71,.45); border-radius: 999px; transform: rotate(-1deg);
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font: 700 12px/1 Montserrat, sans-serif; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--coral-dark); background: rgba(255,122,89,.1); padding: 9px 14px; border-radius: 999px;
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* ---------- Nav ---------- */
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, box-shadow .3s; }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .nav .brand img { height: 26px; width: auto; }
+  .nav.scrolled { background: rgba(255,253,248,.88); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  .nav ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; font: 600 14px Montserrat, sans-serif; color: var(--ink-soft); transition: color .2s; }
+  .nav ul a:hover { color: var(--coral-dark); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font: 700 14px Montserrat, sans-serif; padding: 14px 24px; border-radius: 999px;
+    transition: transform .2s, background .2s, color .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--coral); color: #fff; box-shadow: 0 12px 26px -10px rgba(255,122,89,.8); }
+  .btn-primary:hover { background: var(--coral-dark); }
+  .btn-outline { color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1.5px rgba(29,43,58,.14); }
+  .btn-outline:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn-white { background: #fff; color: var(--coral-dark); box-shadow: 0 12px 26px -12px rgba(0,0,0,.3); }
+  .btn-clear { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
+  .btn-clear:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+  .nav .btn { padding: 10px 20px; font-size: 13px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden;
+    background: linear-gradient(180deg, #d9effd 0%, #eef8ff 42%, #fff6e8 78%, var(--paper) 100%);
+    display: flex; align-items: center;
+  }
+  .sun {
+    position: absolute; right: 12%; top: 18%; width: 170px; height: 170px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #ffd27a, var(--sun) 60%, #ff9f43);
+    box-shadow: 0 0 0 26px rgba(255,181,71,.16), 0 0 0 60px rgba(255,181,71,.08);
+    animation: float 7s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .cloud { position: absolute; height: 34px; border-radius: 999px; background: #fff; opacity: .9; animation: drift 40s linear infinite; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+  .cloud::before { width: 46px; height: 46px; left: 18%; top: -22px; }
+  .cloud::after { width: 34px; height: 34px; left: 50%; top: -14px; }
+  .cloud.c1 { width: 130px; top: 22%; left: 52%; }
+  .cloud.c2 { width: 96px; top: 34%; left: 82%; animation-duration: 55s; animation-delay: -20s; opacity: .75; }
+  .cloud.c3 { width: 110px; top: 12%; left: 8%; animation-duration: 60s; animation-delay: -35s; opacity: .7; }
+  @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(30vw); } }
+  .ridges { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 46%; }
+  .hero-inner { position: relative; z-index: 2; padding: 150px 0 230px; max-width: 800px; }
+  .hero h1 { font-size: clamp(42px, 7vw, 84px); line-height: 1.04; font-weight: 800; margin: 26px 0 24px; }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--ink-soft); max-width: 610px; margin: 0 0 36px; }
+  .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 34px; }
+  .hero .tags span {
+    font: 600 13px Montserrat; background: rgba(255,255,255,.85); padding: 8px 14px; border-radius: 999px;
+    box-shadow: 0 6px 16px -10px rgba(29,43,58,.35);
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 120px 0; }
+  .section-head { max-width: 760px; margin-bottom: 60px; }
+  .section-head h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; font-weight: 800; margin-top: 20px; }
+  .section-head p { color: var(--ink-soft); font-size: 19px; margin: 20px 0 0; }
+
+  /* Manifest */
+  .manifest blockquote {
+    margin: 28px 0 0; font: 700 clamp(28px, 3.8vw, 46px)/1.22 Montserrat, sans-serif; letter-spacing: -0.02em;
+    max-width: 1000px; position: relative; z-index: 0;
+  }
+  .manifest .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 64px; }
+  .pill-card { background: #fff; border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .pill-card .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 18px; }
+  .pill-card h3 { font-size: 19px; margin-bottom: 8px; }
+  .pill-card p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+
+  /* Formula */
+  .formula { background: var(--teal-soft); position: relative; overflow: hidden; }
+  .formula::before {
+    content: ""; position: absolute; right: -120px; top: -120px; width: 380px; height: 380px; border-radius: 50%;
+    background: rgba(34,179,162,.12);
+  }
+  .flow { display: grid; grid-template-columns: 1fr auto 1.1fr auto 1fr; align-items: stretch; gap: 20px; position: relative; z-index: 1; }
+  .flow .col { display: flex; flex-direction: column; gap: 12px; }
+  .chip {
+    background: #fff; border-radius: 16px; padding: 15px 18px; font: 700 15px Montserrat;
+    display: flex; align-items: center; gap: 14px; box-shadow: 0 10px 24px -18px rgba(29,43,58,.5);
+  }
+  .chip small { display: block; font: 400 13px Inter; color: var(--muted); margin-top: 2px; }
+  .chip .dot { width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center; font-size: 16px; }
+  .col-label { font: 700 11px Montserrat; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); margin-bottom: 2px; }
+  .arrow {
+    align-self: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--coral);
+    display: grid; place-items: center; font-weight: 800; box-shadow: 0 8px 20px -12px rgba(29,43,58,.5);
+  }
+  .engine {
+    border-radius: 26px; padding: 36px 30px; display: flex; flex-direction: column; justify-content: center; text-align: center;
+    background: linear-gradient(150deg, var(--coral), var(--sun)); color: #fff;
+    box-shadow: 0 30px 50px -26px rgba(255,122,89,.9);
+  }
+  .engine img { width: 66px; margin: 0 auto 18px; }
+  .engine h3 { font-size: 22px; }
+  .engine p { color: rgba(255,255,255,.92); font-size: 15px; margin: 10px 0 0; }
+  .result { border-radius: 26px; padding: 30px; background: #fff; display: flex; flex-direction: column; justify-content: center; box-shadow: var(--shadow); }
+  .result h3 { font-size: 22px; margin-bottom: 8px; }
+  .result p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .result ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 14px; }
+  .result li { display: flex; gap: 10px; align-items: center; }
+  .result li::before {
+    content: "✓"; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none;
+  }
+
+  /* Lab */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card {
+    position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 34px; overflow: hidden; transition: transform .3s, box-shadow .3s;
+    min-height: 290px; display: flex; flex-direction: column; box-shadow: 0 16px 36px -30px rgba(29,43,58,.4);
+  }
+  .card:hover { transform: translateY(-6px) rotate(-.3deg); box-shadow: var(--shadow); }
+  .card .bubble { width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; }
+  .card .bubble svg { width: 32px; height: 32px; }
+  .card h3 { font-size: 25px; margin: 24px 0 10px; line-height: 1.15; }
+  .card p { margin: 0; color: var(--ink-soft); }
+  .card .foot { margin-top: auto; padding-top: 26px; }
+  .badge { font: 700 11px Montserrat; letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
+  .card::after { content: ""; position: absolute; right: -50px; bottom: -50px; width: 160px; height: 160px; border-radius: 50%; opacity: .5; }
+  .card.c-coral .bubble, .card.c-coral::after { background: rgba(255,122,89,.14); color: var(--coral-dark); }
+  .card.c-teal .bubble, .card.c-teal::after { background: var(--teal-soft); color: var(--teal); }
+  .card.c-sky .bubble, .card.c-sky::after { background: var(--sky-soft); color: #2b8fd0; }
+  .card.c-lilac .bubble, .card.c-lilac::after { background: var(--lilac-soft); color: var(--lilac); }
+  .badge.exp { background: rgba(255,181,71,.22); color: #b06c00; }
+  .badge.dev { background: var(--teal-soft); color: #13877a; }
+  .badge.hor { background: var(--lilac-soft); color: #6a56d8; }
+
+  /* Why now */
+  .why { background: var(--paper-2); }
+  .why-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+  .why h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.1; font-weight: 800; margin: 20px 0 24px; }
+  .why p { color: var(--ink-soft); margin: 0 0 18px; }
+  .scene {
+    position: relative; aspect-ratio: 1; border-radius: 32px; overflow: hidden;
+    background: linear-gradient(180deg, #bfe5fd, #e9f6ff 60%, #fff4e2);
+    box-shadow: var(--shadow);
+  }
+  .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scene .caption {
+    position: absolute; left: 22px; bottom: 22px; background: #fff; border-radius: 18px; padding: 14px 20px;
+    display: flex; gap: 14px; align-items: center; box-shadow: 0 14px 30px -18px rgba(29,43,58,.5);
+  }
+  .scene .caption b { font: 800 34px/1 Montserrat; letter-spacing: -0.03em; }
+  .scene .caption span { font: 600 13px/1.3 Montserrat; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+  .stats div { background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 10px 24px -20px rgba(29,43,58,.5); }
+  .stats b { display: block; font: 700 15px Montserrat; }
+  .stats span { font-size: 14px; color: var(--muted); }
+
+  /* Founder */
+  .founder-grid { display: grid; grid-template-columns: 380px 1fr; gap: 70px; align-items: center; }
+  .portrait {
+    aspect-ratio: 4/5; border-radius: 30px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #ffe1c2, #ffc7b3 55%, #ffd98f);
+    display: grid; place-items: center; box-shadow: var(--shadow);
+  }
+  .portrait img { width: 48%; opacity: .7; }
+  .portrait .ph { position: absolute; bottom: 18px; font: 700 12px Montserrat; letter-spacing: .14em; text-transform: uppercase; color: rgba(29,43,58,.5); }
+  .founder h2 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; font-weight: 800; margin: 20px 0 6px; }
+  .founder .role { font: 600 15px Montserrat; color: var(--teal); margin-bottom: 24px; }
+  .founder p { color: var(--ink-soft); margin: 0 0 16px; }
+  .founder .quote { font-size: 19px; color: var(--ink); border-left: 4px solid var(--sun); padding-left: 20px; }
+  .todo { background: rgba(255,181,71,.14); border: 1.5px dashed rgba(255,181,71,.9); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: #8a5a00; }
+  .founder .links { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+
+  /* Contact */
+  .contact {
+    color: #fff; text-align: center; position: relative; overflow: hidden; padding: 140px 0 0;
+    background: linear-gradient(135deg, var(--coral) 0%, #ff9259 45%, var(--sun) 100%);
+  }
+  .contact::before, .contact::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); }
+  .contact::before { width: 420px; height: 420px; left: -140px; top: -160px; }
+  .contact::after { width: 260px; height: 260px; right: -60px; top: 80px; }
+  .contact .wrap { position: relative; z-index: 1; }
+  .contact .eyebrow { color: #fff; background: rgba(255,255,255,.2); }
+  .contact h2 { font-size: clamp(36px, 5.4vw, 66px); line-height: 1.06; font-weight: 800; max-width: 860px; margin: 22px auto 22px; }
+  .contact p { color: rgba(255,255,255,.92); max-width: 560px; margin: 0 auto 38px; font-size: 18px; }
+  .contact .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .contact svg.ridge-foot { display: block; width: 100%; height: 160px; margin-top: 100px; position: relative; z-index: 1; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,.7); font-size: 14px; padding: 36px 0 40px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  footer img { height: 20px; width: auto; }
+  footer .meta { display: flex; gap: 26px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .sun, .cloud { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .nav ul { display: none; }
+    .flow { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); justify-self: center; }
+    .why-grid, .founder-grid { grid-template-columns: 1fr; gap: 44px; }
+    .manifest .split { grid-template-columns: 1fr; }
+    .founder-grid .portrait { max-width: 340px; }
+    .sun { width: 110px; height: 110px; right: 8%; top: 14%; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    section { padding: 84px 0; }
+    .cards { grid-template-columns: 1fr; }
+    .card { padding: 28px; min-height: 0; }
+    .stats { grid-template-columns: 1fr; }
+    .hero-inner { padding: 130px 0 180px; }
+    .nav .brand img { height: 20px; }
+    .sun { width: 80px; height: 80px; top: 12%; box-shadow: 0 0 0 16px rgba(255,181,71,.16); }
+    .cloud.c1 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="VantageLabs home">
+      <img src="assets/logo-full-dark.png" alt="VantageLabs">
+    </a>
+    <ul>
+      <li><a href="#missie">Missie</a></li>
+      <li><a href="#aanpak">Aanpak</a></li>
+      <li><a href="#lab">Het Lab</a></li>
+      <li><a href="#over">Over</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="cloud c1" aria-hidden="true"></div>
+  <div class="cloud c2" aria-hidden="true"></div>
+  <div class="cloud c3" aria-hidden="true"></div>
+  <svg class="ridges" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#b9dcf2" d="M0 230 L120 190 L220 215 L340 130 L430 175 L540 100 L650 165 L770 80 L880 160 L990 120 L1100 180 L1210 125 L1330 185 L1440 150 L1440 420 L0 420Z"/>
+    <path fill="#8fd3c8" d="M0 290 L110 260 L220 295 L330 225 L420 260 L520 200 L620 260 L720 235 L800 165 L850 195 L900 160 L1000 240 L1100 215 L1210 270 L1320 225 L1440 270 L1440 420 L0 420Z"/>
+    <path fill="#5cc2b2" d="M0 345 L150 315 L280 350 L400 300 L540 340 L660 310 L760 335 L880 290 L1010 340 L1150 310 L1290 345 L1440 325 L1440 420 L0 420Z"/>
+    <path fill="#fffdf8" d="M0 395 L200 372 L400 392 L600 368 L800 390 L1000 370 L1200 390 L1440 375 L1440 420 L0 420Z"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow reveal">Opgericht in 2026 · Laren</span>
+      <h1 class="reveal">Vanaf een hoger punt zie je <span class="hl">meer mogelijkheden.</span></h1>
+      <p class="lead reveal">VantageLabs bouwt slimme, gespecialiseerde engines die ideeën, locaties en mogelijkheden vertalen naar persoonlijke adviezen — afgestemd op wie jij bent en waar jij blij van wordt.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-primary" href="#lab">Ontdek het Lab <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="#missie">Waarom VantageLabs</a>
+      </div>
+      <div class="tags reveal">
+        <span>✨ Verrassende ideeën</span>
+        <span>📍 Originele uitjes</span>
+        <span>🏔️ Persoonlijke reizen</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MISSIE ============ -->
+<section class="manifest" id="missie">
+  <div class="wrap">
+    <span class="eyebrow reveal">Onze missie</span>
+    <blockquote class="reveal">
+      Het draait niet om AI op zichzelf. Het draait om <span class="mark-under">kennis, creativiteit</span> en <span class="mark-under">ervaring</span> — versterkt door wat AI mogelijk maakt.
+    </blockquote>
+    <div class="split">
+      <div class="pill-card reveal">
+        <div class="ic" style="background:rgba(255,122,89,.14)">💡</div>
+        <h3>Inspireren</h3>
+        <p>Ideeën waar je zelf misschien nooit aan had gedacht, maar die meteen goed voelen.</p>
+      </div>
+      <div class="pill-card reveal">
+        <div class="ic" style="background:var(--teal-soft)">🎁</div>
+        <h3>Verrassen</h3>
+        <p>Geen generieke lijstjes, maar suggesties alsof iemand die je goed kent ze voor jou bedacht.</p>
+      </div>
+      <div class="pill-card reveal">
+        <div class="ic" style="background:var(--sky-soft)">🧭</div>
+        <h3>Richting geven</h3>
+        <p>Een <em>vantage point</em> is een uitkijkpunt: van daaruit wijzen we de route die je vanaf de grond niet zag.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AANPAK ============ -->
+<section class="formula" id="aanpak">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">Onze aanpak</span>
+      <h2 class="reveal">Menselijke expertise <span class="hl">×</span> de kracht van AI</h2>
+      <p class="reveal">Elke VantageLabs-engine is gespecialiseerd. We combineren domeinkennis en creativiteit met slimme technologie, zodat het resultaat niet alleen klopt, maar je ook blij verrast.</p>
+    </div>
+
+    <div class="flow">
+      <div class="col reveal">
+        <div class="col-label">Wat erin gaat</div>
+        <div class="chip"><span class="dot" style="background:rgba(255,122,89,.14)">💡</span><div>Ideeën<small>Inspiratie, thema's, concepten</small></div></div>
+        <div class="chip"><span class="dot" style="background:var(--teal-soft)">📍</span><div>Locaties<small>Plekken, routes, verborgen parels</small></div></div>
+        <div class="chip"><span class="dot" style="background:var(--sky-soft)">🗓️</span><div>Mogelijkheden<small>Tijd, budget, seizoen, gezelschap</small></div></div>
+        <div class="chip"><span class="dot" style="background:var(--lilac-soft)">😊</span><div>Jij<small>Interesses, wensen, stemming</small></div></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="engine reveal">
+        <img src="assets/logo-mark-light.png" alt="">
+        <h3>Gespecialiseerde engine</h3>
+        <p>Eigen kennis, expertise en ervaring — vertaald naar slimme logica en gecombineerd met AI die begrijpt, matcht en creëert.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="result reveal">
+        <h3>Persoonlijk advies</h3>
+        <p>Concreet, verrassend en direct bruikbaar.</p>
+        <ul>
+          <li>Past écht bij jouw interesses</li>
+          <li>Brengt je op nieuwe ideeën</li>
+          <li>Klaar om op uit te gaan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="lab" id="lab">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal">Het Lab</span>
+      <h2 class="reveal">Waar we nu <span class="hl">enthousiast</span> aan bouwen</h2>
+      <p class="reveal">VantageLabs experimenteert volop met nieuwe producten en apps. Een eerste blik op de ideeën die vorm krijgen.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card c-coral reveal">
+        <div class="bubble"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="7"/></svg></div>
+        <h3>Uit de dagelijkse sleur</h3>
+        <p>Verrassende ideeën voor een doordeweekse avond, een vrije zaterdag of gewoon even iets anders. Kleine avonturen die precies bij je passen.</p>
+        <div class="foot"><span class="badge exp">Experiment</span></div>
+      </article>
+
+      <article class="card c-teal reveal">
+        <div class="bubble"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s-13-11.5-13-22a13 13 0 0 1 26 0c0 10.5-13 22-13 22z"/><circle cx="24" cy="21" r="5"/></svg></div>
+        <h3>Originele uitjes</h3>
+        <p>Van een onverwachte dagtrip tot een uitje met vrienden of familie: unieke plekken en activiteiten die je zelf niet snel zou vinden.</p>
+        <div class="foot"><span class="badge exp">Experiment</span></div>
+      </article>
+
+      <article class="card c-sky reveal">
+        <div class="bubble"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 39 L18 18 L26 30 L32 22 L43 39 Z"/><circle cx="34" cy="10" r="4"/></svg></div>
+        <h3>Persoonlijke vakantieplannen</h3>
+        <p>Reisplannen opgebouwd rond jouw tempo, interesses en wensen — met de verrassingen die een reis onvergetelijk maken.</p>
+        <div class="foot"><span class="badge dev">In ontwikkeling</span></div>
+      </article>
+
+      <article class="card c-lilac reveal">
+        <div class="bubble"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="4"/><path d="M6 33l10-10 7 7 5-5 14 12"/><circle cx="31" cy="18" r="3"/></svg></div>
+        <h3>Automatische fotoalbums</h3>
+        <p>Je mooiste momenten, automatisch samengesteld tot een album dat het verhaal van jouw reis of uitje vertelt.</p>
+        <div class="foot"><span class="badge hor">Op de horizon</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAAROM NU ============ -->
+<section class="why">
+  <div class="wrap why-grid">
+    <div>
+      <span class="eyebrow reveal">Waarom nu</span>
+      <h2 class="reveal">Hét moment om <span class="hl">eigen ideeën</span> tot leven te brengen</h2>
+      <p class="reveal">De wens om te ondernemen en eigen ideeën te realiseren is er altijd geweest. Met de huidige ontwikkelingen op het gebied van AI voelt dit — voor velen — als hét moment: een korte <em>window of opportunity</em> waarin één ondernemer met de juiste kennis en tools kan bouwen wat voorheen een heel team vergde.</p>
+      <p class="reveal">VantageLabs is het antwoord op dat moment: een lab om snel te experimenteren, te leren en de beste ideeën uit te bouwen tot producten die mensen echt gebruiken.</p>
+      <div class="stats reveal">
+        <div><b>🧪 Experimenteren</b><span>Snel prototypen en testen</span></div>
+        <div><b>🎯 Specialiseren</b><span>Engines met eigen expertise</span></div>
+        <div><b>🎉 Verrassen</b><span>Advies dat verder kijkt</span></div>
+      </div>
+    </div>
+    <div class="scene reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice">
+        <circle cx="290" cy="110" r="46" fill="#ffb547"/>
+        <circle cx="290" cy="110" r="72" fill="#ffb547" opacity=".18"/>
+        <path fill="#b9dcf2" d="M0 250 L60 210 L110 235 L170 150 L220 200 L280 140 L340 200 L400 170 L400 400 L0 400Z"/>
+        <path fill="#ffffff" d="M170 150 L188 174 L176 172 L164 182 L156 170Z M280 140 L298 164 L286 160 L274 170 L266 158Z" opacity=".9"/>
+        <path fill="#8fd3c8" d="M0 290 L80 262 L140 282 L200 238 L250 272 L320 246 L400 280 L400 400 L0 400Z"/>
+        <path fill="#5cc2b2" d="M0 330 L100 312 L200 334 L300 316 L400 330 L400 400 L0 400Z"/>
+        <path d="M140 400 C170 360 230 360 220 330 C212 306 250 300 262 290" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>
+        <g transform="translate(250 262)">
+          <line x1="0" y1="0" x2="0" y2="30" stroke="#1d2b3a" stroke-width="3"/>
+          <path d="M0 0 L22 7 L0 14Z" fill="#ff7a59"/>
+        </g>
+      </svg>
+      <div class="caption"><b>2026</b><span>Het begin van<br>VantageLabs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OVER / OPRICHTER ============ -->
+<section class="founder" id="over">
+  <div class="wrap founder-grid">
+    <div class="portrait reveal">
+      <img src="assets/logo-mark-dark.png" alt="">
+      <span class="ph">Portretfoto</span>
+    </div>
+    <div>
+      <span class="eyebrow reveal">De oprichter</span>
+      <h2 class="reveal">Jean-Michel Poot</h2>
+      <div class="role reveal">Oprichter VantageLabs</div>
+      <p class="quote reveal">“Ik heb altijd al de wens gehad om te ondernemen en mijn eigen ideeën tot leven te brengen. Met VantageLabs combineer ik mijn kennis, expertise, creativiteit en ervaring met de mogelijkheden van AI — om producten te maken die mensen inspireren en verrassen.”</p>
+      <p class="todo reveal"><strong>Concept — aanvullen:</strong> korte achtergrond (huidige en eerdere rollen, opleiding, expertise) vanuit LinkedIn.</p>
+      <div class="links reveal">
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/jmpoot/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-outline" href="mailto:info@vantagelabs.nl">info@vantagelabs.nl</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow reveal">Contact</span>
+    <h2 class="reveal">Benieuwd wat er achter de horizon ligt?</h2>
+    <p class="reveal">Wil je meedenken, als eerste een product testen of samenwerken? Stuur een bericht — ik hoor graag van je!</p>
+    <div class="ctas reveal">
+      <a class="btn btn-white" href="mailto:info@vantagelabs.nl?subject=Interesse%20in%20VantageLabs">Mail info@vantagelabs.nl</a>
+      <a class="btn btn-clear" href="https://www.linkedin.com/in/jmpoot/" target="_blank" rel="noopener">Verbind op LinkedIn</a>
+    </div>
+  </div>
+  <svg class="ridge-foot" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="rgba(255,255,255,.22)" d="M0 100 L160 55 L300 92 L460 30 L600 85 L760 20 L900 80 L1060 45 L1220 95 L1340 62 L1440 85 L1440 160 L0 160Z"/>
+    <path fill="#1d2b3a" d="M0 140 L200 112 L420 136 L640 104 L860 132 L1080 110 L1300 134 L1440 122 L1440 160 L0 160Z"/>
+  </svg>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-full-light.png" alt="VantageLabs">
+    <div class="meta">
+      <span>© 2026 VantageLabs</span>
+      <span>Laren (NH)</span>
+      <span>KVK 42198388</span>
+      <a href="mailto:info@vantagelabs.nl">info@vantagelabs.nl</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (Math.min(i % 4, 3) * 80) + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
