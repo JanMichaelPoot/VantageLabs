@@ -36,7 +36,7 @@
   "logo": "https://www.vantagelabs.nl/assets/img/icoon-512.png",
   "email": "info@vantagelabs.nl",
   "foundingDate": "2026",
-  "founder": { "@type": "Person", "name": "Jean-Michel Poot", "sameAs": "https://www.linkedin.com/in/jmpoot/" },
+  "founder": { "@type": "Person", "name": "Jean-Michel Poot", "jobTitle": "Oprichter", "image": "https://www.vantagelabs.nl/assets/img/portret-640.webp", "sameAs": "https://www.linkedin.com/in/jmpoot/" },
   "address": { "@type": "PostalAddress", "addressLocality": "Laren", "addressRegion": "Noord-Holland", "addressCountry": "NL" },
   "sameAs": ["https://www.linkedin.com/in/jmpoot/"]
 }
@@ -173,9 +173,9 @@ em.accent{color:var(--bronze)}
 
 /* ---------- Over ---------- */
 .about{display:flex;flex-wrap:wrap;gap:clamp(44px,6vw,96px);align-items:center}
-.monogram{position:relative;aspect-ratio:4/5;flex:1 1 300px;max-width:420px;border-radius:6px;background:var(--navy);display:grid;place-items:center;overflow:hidden}
-.monogram img{width:46%;height:auto}
-.monogram span{position:absolute;bottom:26px;font:700 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light)}
+.portrait{position:relative;margin:0;aspect-ratio:4/5;flex:1 1 300px;max-width:420px;border-radius:6px;background:#dfe3e8;overflow:hidden}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--gold)}
 .about-text{flex:2 1 460px;min-width:0}
 .about h2{font-size:clamp(38px,4.6vw,58px);line-height:1.05;margin:26px 0 8px}
 .role{font:700 16px/1.3 var(--sans);color:var(--text-2);margin-bottom:32px}
@@ -363,10 +363,11 @@ footer a:hover{color:var(--gold-light)}
 
 <section id="over" class="section">
   <div class="wrap about">
-    <div class="monogram" aria-hidden="true">
-      <img src="assets/img/icoon-wit.png" width="216" height="158" alt="" loading="lazy">
-      <span>Est. 2026 · Laren</span>
-    </div>
+    <figure class="portrait">
+      <img src="assets/img/portret-640.webp"
+           srcset="assets/img/portret-480.webp 480w, assets/img/portret-640.webp 640w" sizes="(max-width:760px) 100vw, 420px"
+           width="640" height="800" loading="lazy" alt="Portret van Jean-Michel Poot, oprichter van VantageLabs">
+    </figure>
     <div class="about-text">
       <div class="eyebrow">De oprichter</div>
       <h2>Jean-Michel Poot</h2>
