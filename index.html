@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://www.vantagelabs.nl/">
 <meta property="og:title" content="VantageLabs — vanaf een hoger punt zie je meer mogelijkheden">
 <meta property="og:description" content="Gespecialiseerde AI-engines voor verrassende uitjes, originele dagtrips en persoonlijke reizen.">
-<meta property="og:image" content="https://www.vantagelabs.nl/assets/img/og-image.jpg">
+<meta property="og:image" content="https://www.vantagelabs.nl/assets/img/og-image-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,8 +24,8 @@
 
 <link rel="preload" href="assets/fonts/dmserif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/webp" href="assets/img/hero-1600.webp"
-      imagesrcset="assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w, assets/img/hero-2400.webp 2400w" imagesizes="100vw">
+<link rel="preload" as="image" type="image/webp" href="assets/img/hero-v2-1600.webp"
+      imagesrcset="assets/img/hero-v2-960.webp 960w, assets/img/hero-v2-1600.webp 1600w, assets/img/hero-v2-2400.webp 2400w" imagesizes="100vw">
 
 <script type="application/ld+json">
 {
@@ -154,10 +154,27 @@ em.accent{color:var(--bronze)}
 .status.live{color:var(--bronze)}
 .card h3{font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:10px 0 0}
 .card p{margin:0;color:var(--text-2);font-size:17px;max-width:500px}
-.tester{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:6px;padding:clamp(24px,3vw,34px) clamp(24px,3.4vw,42px)}
-.tester strong{font:400 clamp(24px,2.4vw,30px)/1.2 var(--serif);display:block}
-.tester span{color:rgba(255,255,255,.82);font-size:16px}
-.tester .btn{padding:18px 26px}
+.tester{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px clamp(32px,5vw,72px);align-items:start;background:var(--navy);color:#fff;border-radius:6px;padding:clamp(28px,4vw,52px) clamp(24px,4vw,52px);scroll-margin-top:24px}
+.tester h3{font-size:clamp(28px,3vw,38px);line-height:1.15;margin:0 0 14px}
+.tester-intro p{margin:0;color:rgba(255,255,255,.82);font-size:17px;max-width:440px}
+.signup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.signup .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font:700 13px/1.3 var(--sans);letter-spacing:.04em;color:var(--gold-light)}
+.field .opt{font-weight:500;color:rgba(255,255,255,.6)}
+.field input,.field select,.field textarea{font:500 16px/1.4 var(--sans);color:var(--navy);background:#fff;border:1.5px solid transparent;border-radius:4px;padding:13px 14px;width:100%}
+.field textarea{resize:vertical;min-height:52px}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.field [aria-invalid="true"]{border-color:#e8846b}
+.signup-foot{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:4px}
+.signup .btn{padding:18px 26px;cursor:pointer}
+.signup .btn[disabled]{opacity:.6;cursor:wait}
+.privacy{margin:0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.62);flex:1 1 220px}
+.signup-status{margin:0;font-weight:600;font-size:16px}
+.signup-status:empty{display:none}
+.signup-status.ok{color:var(--gold-light)}
+.signup-status.err{color:#f3a58f}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 
 /* ---------- Waarom nu ---------- */
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(44px,6vw,96px);align-items:center}
@@ -204,10 +221,10 @@ footer a:hover{color:var(--gold-light)}
 <a class="skip" href="#main">Direct naar de inhoud</a>
 
 <header id="top" class="hero dark">
-  <img class="cover" src="assets/img/hero-1600.webp"
-       srcset="assets/img/hero-960.webp 960w, assets/img/hero-1600.webp 1600w, assets/img/hero-2400.webp 2400w" sizes="100vw"
-       width="2400" height="1350" fetchpriority="high"
-       alt="Zonsopkomst boven een zee van mist met bergtoppen aan de horizon">
+  <img class="cover" src="assets/img/hero-v2-1600.webp"
+       srcset="assets/img/hero-v2-960.webp 960w, assets/img/hero-v2-1600.webp 1600w, assets/img/hero-v2-2400.webp 2400w" sizes="100vw"
+       width="2400" height="1600" fetchpriority="high"
+       alt="Besneeuwde bergtoppen boven een wolkenzee bij zonsopkomst">
   <div class="shade" aria-hidden="true"></div>
 
   <nav class="nav" aria-label="Hoofdmenu">
@@ -329,12 +346,47 @@ footer a:hover{color:var(--gold-light)}
         <p>Je mooiste momenten, automatisch samengesteld tot een album dat het verhaal van jouw reis of uitje vertelt.</p>
       </article>
     </div>
-    <div class="tester">
-      <div>
-        <strong>Als eerste testen?</strong>
-        <span>Meld je aan als testgebruiker en krijg vroeg toegang tot nieuwe experimenten.</span>
+    <div class="tester" id="aanmelden">
+      <div class="tester-intro">
+        <h3>Als eerste testen?</h3>
+        <p>Meld je aan als testgebruiker en krijg vroeg toegang tot nieuwe experimenten. Je hoort van me zodra er iets klaarstaat om uit te proberen.</p>
       </div>
-      <a class="btn btn-light" href="mailto:info@vantagelabs.nl?subject=Aanmelding%20testgebruiker%20VantageLabs&amp;body=Hoi%20Jean-Michel%2C%0A%0AIk%20test%20graag%20mee.%20Het%20meest%20benieuwd%20ben%20ik%20naar%3A%20">Meld je aan als tester →</a>
+      <form class="signup" id="signup-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <!-- Web3Forms: vervang de waarde hieronder door je eigen toegangssleutel (web3forms.com) -->
+        <input type="hidden" name="access_key" value="VUL-HIER-JE-WEB3FORMS-SLEUTEL-IN">
+        <input type="hidden" name="subject" value="Nieuwe aanmelding testgebruiker — VantageLabs">
+        <input type="hidden" name="from_name" value="VantageLabs website">
+        <input type="hidden" name="redirect" value="https://www.vantagelabs.nl/#aanmelden">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field">
+          <label for="su-naam">Naam</label>
+          <input id="su-naam" name="naam" type="text" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="field">
+          <label for="su-email">E-mailadres</label>
+          <input id="su-email" name="email" type="email" autocomplete="email" required maxlength="120">
+        </div>
+        <div class="field full">
+          <label for="su-interesse">Waar ben je het meest benieuwd naar?</label>
+          <select id="su-interesse" name="interesse">
+            <option>Alles — verras me</option>
+            <option>Uit de dagelijkse sleur</option>
+            <option>Originele uitjes</option>
+            <option>Persoonlijke vakantieplannen</option>
+            <option>Automatische fotoalbums</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="su-bericht">Opmerking <span class="opt">(optioneel)</span></label>
+          <textarea id="su-bericht" name="bericht" rows="2" maxlength="1000"></textarea>
+        </div>
+        <div class="signup-foot full">
+          <button class="btn btn-light" type="submit">Meld me aan →</button>
+          <p class="privacy">Ik gebruik je gegevens alleen om je over tests te informeren. Afmelden kan altijd met één mailtje.</p>
+        </div>
+        <p class="signup-status full" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -353,9 +405,9 @@ footer a:hover{color:var(--gold-light)}
       </div>
     </div>
     <div class="photo">
-      <img class="cover" src="assets/img/bergtop-1400.webp"
-           srcset="assets/img/bergtop-700.webp 700w, assets/img/bergtop-1400.webp 1400w" sizes="(max-width:900px) 100vw, 600px"
-           width="1400" height="934" loading="lazy" alt="Bergtop bij zonsopkomst met dramatische wolken">
+      <img class="cover" src="assets/img/bergtop-v2-1400.webp"
+           srcset="assets/img/bergtop-v2-700.webp 700w, assets/img/bergtop-v2-1400.webp 1400w" sizes="(max-width:900px) 100vw, 600px"
+           width="1400" height="1750" loading="lazy" alt="Rotsige bergtop in roze-gouden ochtendlicht">
       <div class="badge"><b>2026</b><span>Het begin van<br>VantageLabs</span></div>
     </div>
   </div>
@@ -382,17 +434,17 @@ footer a:hover{color:var(--gold-light)}
 </section>
 
 <section id="contact" class="contact dark">
-  <img class="cover" src="assets/img/contact-1600.webp"
-       srcset="assets/img/contact-960.webp 960w, assets/img/contact-1600.webp 1600w, assets/img/contact-2400.webp 2400w" sizes="100vw"
-       width="2400" height="1600" loading="lazy" alt="Zonsopkomst boven een stil bergmeer">
+  <img class="cover" src="assets/img/contact-v2-1600.webp"
+       srcset="assets/img/contact-v2-960.webp 960w, assets/img/contact-v2-1600.webp 1600w, assets/img/contact-v2-2400.webp 2400w" sizes="100vw"
+       width="2400" height="1602" loading="lazy" alt="Zon die ondergaat boven een wolkenzee, gezien vanaf een bergrand">
   <div class="shade" aria-hidden="true"></div>
   <div class="inner">
     <div class="eyebrow">Contact</div>
     <h2>Benieuwd wat er achter de <em class="accent">horizon</em> ligt?</h2>
     <p>Wil je meedenken, als eerste een product testen of samenwerken? Stuur een bericht — ik hoor graag van je!</p>
     <div class="btn-row">
-      <a class="btn btn-light" href="mailto:info@vantagelabs.nl?subject=Interesse%20in%20VantageLabs">Mail info@vantagelabs.nl</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/jmpoot/" target="_blank" rel="noopener">Verbind op LinkedIn</a>
+      <a class="btn btn-light" href="#aanmelden">Meld je aan als tester →</a>
+      <a class="btn btn-ghost" href="mailto:info@vantagelabs.nl?subject=Interesse%20in%20VantageLabs">Mail info@vantagelabs.nl</a>
     </div>
   </div>
 </section>
@@ -410,5 +462,59 @@ footer a:hover{color:var(--gold-light)}
     </ul>
   </div>
 </footer>
+
+<script>
+(function () {
+  var form = document.getElementById('signup-form');
+  if (!form) return;
+  var status = form.querySelector('.signup-status');
+  var button = form.querySelector('button[type=submit]');
+  var key = form.access_key.value;
+  var configured = key && key.indexOf('VUL-HIER') !== 0;
+
+  function say(msg, kind) { status.textContent = msg; status.className = 'signup-status full ' + (kind || ''); }
+
+  function valid() {
+    var ok = true;
+    [form.naam, form.email].forEach(function (el) {
+      var bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && ok) { el.focus(); ok = false; }
+    });
+    return ok;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.botcheck.checked) return;
+    if (!valid()) { say('Vul je naam en een geldig e-mailadres in.', 'err'); return; }
+
+    // Nog geen Web3Forms-sleutel ingevuld: val terug op een vooraf ingevulde e-mail.
+    if (!configured) {
+      var body = 'Naam: ' + form.naam.value + '\nE-mail: ' + form.email.value +
+                 '\nInteresse: ' + form.interesse.value + '\n\n' + form.bericht.value;
+      location.href = 'mailto:info@vantagelabs.nl?subject=' + encodeURIComponent('Aanmelding testgebruiker VantageLabs') +
+                      '&body=' + encodeURIComponent(body);
+      return;
+    }
+
+    button.disabled = true; say('Bezig met versturen…');
+    var data = Object.fromEntries(new FormData(form));
+    delete data.redirect; delete data.botcheck;
+    data.replyto = data.email;
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res.success) throw new Error(res.message);
+      form.reset();
+      say('Bedankt, je bent aangemeld! Je hoort van me zodra er iets klaarstaat.', 'ok');
+    }).catch(function () {
+      say('Versturen lukte niet. Probeer het opnieuw of mail naar info@vantagelabs.nl.', 'err');
+    }).finally(function () { button.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>
