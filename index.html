@@ -146,7 +146,8 @@ em.accent{color:var(--bronze)}
 .dash-list li::before{content:"";width:18px;height:2px;background:var(--gold);flex:none}
 
 /* ---------- Het Lab ---------- */
-.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.lab-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:960px){.lab-grid{grid-template-columns:repeat(3,1fr)}}
 .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(28px,3.4vw,42px);display:flex;flex-direction:column;gap:14px;min-height:250px;transition:border-color .15s}
 .card:hover{border-color:var(--gold)}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -154,6 +155,19 @@ em.accent{color:var(--bronze)}
 .status.live{color:var(--bronze)}
 .card h3{font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:10px 0 0}
 .card p{margin:0;color:var(--text-2);font-size:17px;max-width:500px}
+.product{position:relative;grid-column:1/-1;padding:0;gap:0;overflow:hidden}
+.product-hero{display:block;width:100%;height:auto}
+.product-body{display:flex;flex-wrap:wrap;gap:28px clamp(32px,6vw,88px);align-items:center;justify-content:space-between;padding:clamp(28px,3.4vw,42px)}
+.product-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.product-text .card-top{justify-content:flex-start}
+.product-text p{max-width:620px}
+.product-cta{flex:0 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.product-cta img{width:240px;height:auto;display:block}
+.status.now{color:#fff;background:var(--bronze);padding:7px 11px;border-radius:4px}
+.btn-navy{background:var(--navy);color:#fff}
+.product:hover .btn-navy,.btn-navy:hover{background:var(--bronze);color:#fff}
+.product .btn-navy::after{content:"";position:absolute;inset:0}
+@media (max-width:640px){.product-text{flex-basis:100%}}
 .tester{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px clamp(32px,5vw,72px);align-items:start;background:var(--navy);color:#fff;border-radius:6px;padding:clamp(28px,4vw,52px) clamp(24px,4vw,52px);scroll-margin-top:24px}
 .tester h3{font-size:clamp(28px,3vw,38px);line-height:1.15;margin:0 0 14px}
 .tester-intro p{margin:0;color:rgba(255,255,255,.82);font-size:17px;max-width:440px}
@@ -322,13 +336,27 @@ footer a:hover{color:var(--gold-light)}
     <div style="max-width:760px;margin-bottom:clamp(52px,6vw,80px)">
       <div class="eyebrow">Het Lab</div>
       <h2 class="h2">Waar we nu <em class="accent">enthousiast</em> aan bouwen</h2>
-      <p class="lead">VantageLabs experimenteert volop met nieuwe producten en apps. Een eerste blik op de ideeën die vorm krijgen.</p>
+      <p class="lead">VantageLabs experimenteert volop met nieuwe producten en apps. Het eerste product is live, de andere ideeën krijgen nu vorm.</p>
     </div>
     <div class="lab-grid">
-      <article class="card">
-        <div class="card-top"><span class="num">01</span><span class="status">Experiment</span></div>
-        <h3>Uit de dagelijkse sleur</h3>
-        <p>Verrassende ideeën voor een doordeweekse avond, een vrije zaterdag of gewoon even iets anders. Kleine avonturen die precies bij je passen.</p>
+      <article class="card product">
+        <picture>
+          <source media="(max-width:640px)" srcset="assets/img/windowinto-hero-mobiel-800.webp" width="800" height="667">
+          <img class="product-hero" src="assets/img/windowinto-hero-1240.webp"
+               srcset="assets/img/windowinto-hero-1240.webp 1240w, assets/img/windowinto-hero-2400.webp 2400w" sizes="(max-width:1320px) 94vw, 1240px"
+               width="2400" height="1000" loading="lazy" alt="Boogramen in een warme kamer, elk met een ander uitzicht: klimmen, een concertzaal, een bospad, een sterrenwacht en pottenbakken">
+        </picture>
+        <div class="product-body">
+          <div class="product-text">
+            <div class="card-top"><span class="num">01</span><span class="status now">Nu live</span></div>
+            <h3>Uit de dagelijkse sleur</h3>
+            <p>Verrassende ideeën voor een doordeweekse avond, een vrije zaterdag of gewoon even iets anders. Kies in drie minuten de beelden die je aanspreken en ontdek vijf ideeën die bij je passen.</p>
+          </div>
+          <div class="product-cta">
+            <img src="assets/img/windowinto-logo.webp" width="480" height="136" loading="lazy" alt="WindowInto">
+            <a class="btn btn-navy" href="https://www.windowinto.nl/" target="_blank" rel="noopener">Ga naar WindowInto.nl ↗</a>
+          </div>
+        </div>
       </article>
       <article class="card">
         <div class="card-top"><span class="num">02</span><span class="status">Experiment</span></div>
@@ -371,7 +399,6 @@ footer a:hover{color:var(--gold-light)}
           <label for="su-interesse">Waar ben je het meest benieuwd naar?</label>
           <select id="su-interesse" name="interesse">
             <option>Alles — verras me</option>
-            <option>Uit de dagelijkse sleur</option>
             <option>Originele uitjes</option>
             <option>Persoonlijke vakantieplannen</option>
             <option>Automatische fotoalbums</option>
