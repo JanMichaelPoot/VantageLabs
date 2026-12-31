@@ -105,7 +105,24 @@ em.accent{color:var(--bronze)}
 .nav ul a:hover{color:var(--sand)}
 .nav ul a.nav-cta{font-weight:700;color:var(--navy);background:#fff;padding:14px 24px;border-radius:4px}
 .nav ul a.nav-cta:hover{background:var(--sand);color:var(--navy)}
-@media (max-width:760px){.nav li:not(:last-child){display:none}.nav{padding-top:22px}}
+.nav-toggle{display:none}
+@media (max-width:760px){
+  .nav{padding-top:22px;z-index:3}
+  .nav-toggle{display:inline-flex;align-items:center;gap:12px;font:700 15px/1 var(--sans);color:var(--navy);background:#fff;border:0;border-radius:4px;padding:0 20px;min-height:48px;cursor:pointer}
+  .nav-toggle i{position:relative;width:18px;height:12px}
+  .nav-toggle i::before,.nav-toggle i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .2s}
+  .nav-toggle i::before{top:1px}
+  .nav-toggle i::after{bottom:1px}
+  .nav-toggle[aria-expanded="true"] i::before{transform:translateY(4px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] i::after{transform:translateY(-4px) rotate(-45deg)}
+  .nav ul{display:none;position:absolute;top:calc(100% - 20px);left:var(--gutter);right:var(--gutter);flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:6px;padding:10px 24px 24px;box-shadow:0 18px 40px rgba(14,26,40,.35)}
+  .nav.open ul{display:flex}
+  .nav ul a{display:block;font-size:18px;color:var(--navy);padding:19px 0;border-bottom:1px solid var(--line)}
+  .nav ul a:hover{color:var(--bronze)}
+  .nav ul a.nav-cta{margin-top:20px;text-align:center;color:#fff;background:var(--navy);border:0;padding:19px 24px}
+  .nav ul a.nav-cta:hover{background:var(--bronze);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.nav-toggle i::before,.nav-toggle i::after{transition:none}}
 .hero-body{position:relative;z-index:2;flex:1;max-width:calc(1240px + 2*var(--gutter));width:100%;margin:0 auto;padding:clamp(60px,10vh,120px) var(--gutter) clamp(90px,14vh,150px);display:flex;flex-direction:column;justify-content:flex-end}
 .hero h1{font-size:clamp(46px,7vw,96px);line-height:1.02;letter-spacing:-.01em;margin:28px 0 26px;max-width:900px;text-wrap:balance}
 .hero h1 em{color:var(--gold-light)}
@@ -245,7 +262,8 @@ footer a:hover{color:var(--gold-light)}
 
   <nav class="nav" aria-label="Hoofdmenu">
     <a class="logo" href="#top" aria-label="VantageLabs — naar boven"><img src="assets/img/logo-wit.png" width="360" height="80" alt="VantageLabs"></a>
-    <ul>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
+    <ul id="menu">
       <li><a href="#missie">Missie</a></li>
       <li><a href="#aanpak">Aanpak</a></li>
       <li><a href="#lab">Het Lab</a></li>
@@ -544,6 +562,15 @@ footer a:hover{color:var(--gold-light)}
       say('Versturen lukte niet. Probeer het opnieuw of mail naar info@vantagelabs.nl.', 'err');
     }).finally(function () { button.disabled = false; });
   });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('.nav'),knop=nav.querySelector('.nav-toggle');
+  function zet(open){nav.classList.toggle('open',open);knop.setAttribute('aria-expanded',open);}
+  knop.addEventListener('click',function(){zet(!nav.classList.contains('open'));});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target)||e.target.closest('#menu a'))zet(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){zet(false);knop.focus();}});
 })();
 </script>
 </body>
