@@ -98,7 +98,7 @@ em.accent{color:var(--bronze)}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;color:#fff;background:var(--slate)}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,26,40,.72) 0%,rgba(14,26,40,.42) 45%,rgba(14,26,40,.05) 80%),linear-gradient(0deg,rgba(14,26,40,.45) 0%,rgba(14,26,40,0) 35%)}
-.nav{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:30px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nav{position:relative;z-index:2;max-width:calc(1240px + 2*var(--gutter));width:100%;margin:0 auto;padding:30px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:24px}
 .nav .logo img{height:26px;width:auto;display:block}
 .nav ul{display:flex;align-items:center;gap:clamp(18px,3vw,38px);list-style:none;margin:0;padding:0}
 .nav ul a{font:600 15px/1 var(--sans);color:#fff;white-space:nowrap}
@@ -106,11 +106,13 @@ em.accent{color:var(--bronze)}
 .nav ul a.nav-cta{font-weight:700;color:var(--navy);background:#fff;padding:14px 24px;border-radius:4px}
 .nav ul a.nav-cta:hover{background:var(--sand);color:var(--navy)}
 @media (max-width:760px){.nav li:not(:last-child){display:none}.nav{padding-top:22px}}
-.hero-body{position:relative;z-index:2;flex:1;max-width:1240px;width:100%;margin:0 auto;padding:clamp(60px,10vh,120px) var(--gutter) clamp(90px,14vh,150px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero-body{position:relative;z-index:2;flex:1;max-width:calc(1240px + 2*var(--gutter));width:100%;margin:0 auto;padding:clamp(60px,10vh,120px) var(--gutter) clamp(90px,14vh,150px);display:flex;flex-direction:column;justify-content:flex-end}
 .hero h1{font-size:clamp(46px,7vw,96px);line-height:1.02;letter-spacing:-.01em;margin:28px 0 26px;max-width:900px;text-wrap:balance}
 .hero h1 em{color:var(--gold-light)}
 .hero p{font:500 clamp(18px,1.6vw,21px)/1.65 var(--sans);color:rgba(255,255,255,.92);max-width:600px;margin:0 0 40px;text-wrap:pretty}
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px 0;margin:56px 0 0;padding:24px 0 0;list-style:none;border-top:1px solid rgba(255,255,255,.3);max-width:640px;font:600 15px/1.4 var(--sans);color:rgba(255,255,255,.88)}
+.hero p.hero-note{font-size:16px;line-height:1.6;margin:22px 0 0;max-width:520px}
+.hero-note strong{color:var(--gold-light)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px 0;margin:40px 0 0;padding:24px 0 0;list-style:none;border-top:1px solid rgba(255,255,255,.3);max-width:640px;font:600 15px/1.4 var(--sans);color:rgba(255,255,255,.88)}
 .hero-tags li{padding:0 24px;border-left:1px solid rgba(255,255,255,.35)}
 .hero-tags li:first-child{padding-left:0;border-left:0}
 @media (max-width:520px){.hero-tags{gap:6px 20px}.hero-tags li{padding:0;border-left:0}}
@@ -257,9 +259,10 @@ footer a:hover{color:var(--gold-light)}
     <h1>Vanaf een hoger punt zie je <em>meer mogelijkheden.</em></h1>
     <p>VantageLabs bouwt slimme, gespecialiseerde engines die ideeën, locaties en mogelijkheden vertalen naar persoonlijke adviezen — afgestemd op wie jij bent en waar jij blij van wordt.</p>
     <div class="btn-row">
-      <a class="btn btn-light" href="#lab">Ontdek het Lab →</a>
-      <a class="btn btn-ghost" href="#missie">Waarom VantageLabs</a>
+      <a class="btn btn-light" href="https://www.windowinto.nl/" target="_blank" rel="noopener">Probeer WindowInto ↗</a>
+      <a class="btn btn-ghost" href="#lab">Ontdek het Lab</a>
     </div>
+    <p class="hero-note"><strong>Nu live:</strong> kies in drie minuten de beelden die je aanspreken en ontdek vijf ideeën die bij je passen.</p>
     <ul class="hero-tags">
       <li>Verrassende ideeën</li>
       <li>Originele uitjes</li>
