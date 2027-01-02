@@ -161,7 +161,7 @@ em.accent{color:var(--bronze)}
 .flow dd{margin:0;font-size:15px;color:var(--text-3)}
 .flow .engine{background:var(--navy);color:#fff}
 .flow .engine img{width:72px;height:auto;margin:0 0 30px}
-.flow h3{font-size:32px;line-height:1.15;margin:0 0 14px}
+.flow h3{font-size:clamp(25px,7vw,32px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
 .flow .engine p{margin:0;color:rgba(255,255,255,.86);font-size:17px}
 .flow .out{background:#fff}
 .flow .out p{margin:0 0 26px;color:var(--text-2);font-size:17px}
@@ -189,7 +189,7 @@ em.accent{color:var(--bronze)}
 .product-cta img{width:240px;height:auto;display:block}
 .product-idee{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin:0 clamp(28px,3.4vw,42px);padding:clamp(28px,3.4vw,42px) 0;border-top:1px solid var(--line)}
 .product-idee img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
-.product-idee h4{font:400 clamp(23px,2.1vw,27px)/1.2 var(--serif);margin:0 0 14px}
+.product-idee h4{font:400 clamp(23px,2.1vw,27px)/1.2 var(--serif);margin:0 0 14px;text-wrap:balance}
 .product-idee p{margin:0 0 14px}
 .product-idee .meer{position:relative;z-index:1;display:inline-block;padding:8px 0;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:760px){.product-idee{grid-template-columns:1fr}}
@@ -320,7 +320,7 @@ footer a:hover{color:var(--gold-light)}
           <div class="product-text">
             <div class="card-top"><span class="num">01</span><span class="status now">Nu live</span></div>
             <h3>Uit de dagelijkse sleur</h3>
-            <p>Verrassende ideeën voor een doordeweekse avond, een vrije zaterdag of gewoon even iets anders. Kies in drie minuten de beelden die je aanspreken en ontdek vijf ideeën die bij je passen.</p>
+            <p>Verrassende ideeën voor een doordeweekse avond, een vrije zaterdag of gewoon even iets anders. Je vult geen vragenlijst in: de beelden die je kiest, laten zien wat bij je past.</p>
           </div>
           <div class="product-cta">
             <img src="assets/img/windowinto-logo.webp" width="480" height="136" loading="lazy" alt="WindowInto">
@@ -340,17 +340,17 @@ footer a:hover{color:var(--gold-light)}
         </div>
       </article>
       <article class="card">
-        <div class="card-top"><span class="num">02</span><span class="status">Experiment</span></div>
+        <div class="card-top"><span class="num">02</span><span class="status">In test</span></div>
         <h3>Originele uitjes</h3>
         <p>Van een onverwachte dagtrip tot een uitje met vrienden of familie: unieke plekken en activiteiten die je zelf niet snel zou vinden.</p>
       </article>
       <article class="card">
-        <div class="card-top"><span class="num">03</span><span class="status live">In ontwikkeling</span></div>
+        <div class="card-top"><span class="num">03</span><span class="status live">In de maak</span></div>
         <h3>Persoonlijke vakantieplannen</h3>
         <p>Reisplannen opgebouwd rond jouw tempo, interesses en wensen, met de verrassingen die een reis onvergetelijk maken.</p>
       </article>
       <article class="card">
-        <div class="card-top"><span class="num">04</span><span class="status">Op de horizon</span></div>
+        <div class="card-top"><span class="num">04</span><span class="status">Idee</span></div>
         <h3>Automatische fotoalbums</h3>
         <p>Je mooiste momenten, automatisch samengesteld tot een album dat het verhaal van jouw reis of uitje vertelt.</p>
       </article>
