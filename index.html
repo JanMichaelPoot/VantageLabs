@@ -187,6 +187,12 @@ em.accent{color:var(--bronze)}
 .product-text p{max-width:620px}
 .product-cta{flex:0 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .product-cta img{width:240px;height:auto;display:block}
+.product-idee{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin:0 clamp(28px,3.4vw,42px);padding:clamp(28px,3.4vw,42px) 0;border-top:1px solid var(--line)}
+.product-idee img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.product-idee h4{font:400 clamp(23px,2.1vw,27px)/1.2 var(--serif);margin:0 0 14px}
+.product-idee p{margin:0 0 14px}
+.product-idee .meer{position:relative;z-index:1;display:inline-block;padding:8px 0;font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.product-idee{grid-template-columns:1fr}}
 .status.now{color:#fff;background:var(--bronze);padding:7px 11px;border-radius:4px}
 .btn-navy{background:var(--navy);color:#fff}
 .product:hover .btn-navy,.btn-navy:hover{background:var(--bronze);color:#fff}
@@ -319,6 +325,17 @@ footer a:hover{color:var(--gold-light)}
           <div class="product-cta">
             <img src="assets/img/windowinto-logo.webp" width="480" height="136" loading="lazy" alt="WindowInto">
             <a class="btn btn-navy" href="https://www.windowinto.nl/" target="_blank" rel="noopener">Ga naar WindowInto.nl ↗</a>
+          </div>
+        </div>
+        <div class="product-idee">
+          <img src="assets/img/windowinto-idee-480.webp"
+               srcset="assets/img/windowinto-idee-480.webp 480w, assets/img/windowinto-idee-960.webp 960w" sizes="(max-width:760px) 84vw, 420px"
+               width="960" height="1046" loading="lazy" alt="Pagina uit de voorbeeldgids: Glitter onder je vingers, een eerste keer nail art in Utrecht, met uitleg waarom het idee bij je past">
+          <div>
+            <h4>Zo ziet een idee in je gids eruit</h4>
+            <p>Je leest hoe de eerste keer voelt, waarom het idee bij je past en hoe je het aanpakt. Dit voorbeeld is gemaakt voor een verzonnen lezer uit Utrecht.</p>
+            <p>Kiezen is gratis. Je betaalt pas als je de gids wilt hebben.</p>
+            <a class="meer" href="https://www.windowinto.nl/examples/idea-book-nl.pdf" target="_blank" rel="noopener">Bekijk de hele voorbeeldgids (pdf)</a>
           </div>
         </div>
       </article>
