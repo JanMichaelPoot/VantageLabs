@@ -139,9 +139,9 @@ em.accent{color:var(--bronze)}
 @media (max-width:520px){.hero-tags{gap:6px 20px}.hero-tags li{padding:0;border-left:0}}
 
 /* ---------- Missie ---------- */
-.mission-quote{margin:0;font:400 clamp(30px,4vw,52px)/1.2 var(--serif);max-width:1060px;text-wrap:balance}
-.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(32px,4vw,56px);margin-top:clamp(64px,7vw,96px)}
-.pillar{border-top:2px solid var(--navy);padding-top:26px}
+.mission-quote{margin:0;font:400 clamp(30px,3.3vw,44px)/1.18 var(--serif);max-width:1060px;text-wrap:balance}
+.punten{display:grid;gap:30px;margin-top:clamp(36px,4vw,52px)}
+.pillar{border-top:1px solid var(--line);padding-top:26px}
 .num{font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--bronze)}
 .pillar h3{font-size:30px;line-height:1.2;margin:0 0 10px}
 .pillar p,.card p,.flow p{text-wrap:pretty}
@@ -152,7 +152,7 @@ em.accent{color:var(--bronze)}
 .split-head .h2{margin-bottom:0}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .flow > div{padding:clamp(28px,3vw,42px);display:flex;flex-direction:column;justify-content:center}
-.flow .in{background:var(--cream);justify-content:flex-start}
+.flow .in{background:#fff;justify-content:flex-start}
 .flow .label{font:700 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);margin-bottom:14px}
 .flow dl{margin:0}
 .flow dl div{padding:16px 0;border-bottom:1px solid var(--line)}
@@ -218,7 +218,6 @@ em.accent{color:var(--bronze)}
 
 /* ---------- Waarom nu ---------- */
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(44px,6vw,96px);align-items:center}
-.why p{margin:0 0 18px;color:var(--text-2);text-wrap:pretty}
 .photo{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#c9d3dc}
 .photo .badge{position:absolute;left:24px;bottom:24px;background:#fff;border-radius:4px;padding:16px 22px;display:flex;gap:16px;align-items:center}
 .badge b{font:400 40px/1 var(--serif)}
@@ -232,6 +231,7 @@ em.accent{color:var(--bronze)}
 .about h2{font-size:clamp(38px,4.6vw,58px);line-height:1.05;margin:0 0 8px}
 .role{font:700 16px/1.3 var(--sans);color:var(--text-2);margin-bottom:32px}
 .about blockquote{margin:0 0 30px;font:italic 400 clamp(21px,2vw,26px)/1.5 var(--serif);border-left:2px solid var(--gold);padding-left:24px;text-wrap:pretty;max-width:720px}
+.about-lab{margin:0 0 30px;color:var(--text-2);max-width:65ch;text-wrap:pretty}
 .about .btn-row{gap:12px}
 
 /* ---------- Contact ---------- */
@@ -248,8 +248,8 @@ em.accent{color:var(--bronze)}
 footer{background:var(--navy);color:rgba(255,255,255,.75);padding:40px var(--gutter) 44px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 footer img{height:20px;width:auto;display:block}
-footer ul{display:flex;gap:8px 26px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font:600 14px/1.6 var(--sans)}
-footer a{color:rgba(255,255,255,.75)}
+footer ul{align-items:center;display:flex;gap:8px 26px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font:600 14px/1.6 var(--sans)}
+footer a{display:inline-block;padding:8px 0;color:rgba(255,255,255,.75)}
 footer a:hover{color:var(--gold-light)}
 </style>
 </head>
@@ -261,9 +261,9 @@ footer a:hover{color:var(--gold-light)}
     <a class="logo" href="#top" aria-label="VantageLabs, naar boven"><img src="assets/img/logo-wit.png" width="360" height="80" alt="VantageLabs"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
     <ul id="menu">
+      <li><a href="#lab">Het Lab</a></li>
       <li><a href="#missie">Missie</a></li>
       <li><a href="#aanpak">Aanpak</a></li>
-      <li><a href="#lab">Het Lab</a></li>
       <li><a href="#over">Over</a></li>
       <li><a class="nav-cta" href="#contact">Contact</a></li>
     </ul>
@@ -295,62 +295,6 @@ footer a:hover{color:var(--gold-light)}
 </header>
 
 <main id="main">
-
-<section id="missie" class="section">
-  <div class="wrap">
-    <h2 class="mission-quote">Kennis, creativiteit en ervaring vormen de basis. AI helpt om er persoonlijk advies van te maken.</h2>
-    <div class="cols3">
-      <div class="pillar">
-        <h3>Inspireren</h3>
-        <p>Ideeën waar je zelf misschien nooit aan had gedacht, maar die meteen goed voelen.</p>
-      </div>
-      <div class="pillar">
-        <h3>Verrassen</h3>
-        <p>Suggesties alsof iemand die je goed kent ze voor jou bedacht.</p>
-      </div>
-      <div class="pillar">
-        <h3>Richting geven</h3>
-        <p>Een <em>vantage point</em> is een uitkijkpunt: van daaruit wijs ik je de route die je vanaf de grond niet zag.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="aanpak" class="section bg-white">
-  <div class="wrap">
-    <div class="split-head">
-      <div>
-        <h2 class="h2">Menselijke expertise en de kracht van AI</h2>
-      </div>
-      <p class="lead">Elke app heeft één specialisme. Ik combineer kennis van dat onderwerp met slimme technologie, zodat het advies klopt en je toch verrast.</p>
-    </div>
-    <div class="flow">
-      <div class="in">
-        <div class="label">Wat erin gaat</div>
-        <dl>
-          <div><dt>Ideeën</dt><dd>Inspiratie, thema's, concepten</dd></div>
-          <div><dt>Locaties</dt><dd>Plekken, routes, verborgen parels</dd></div>
-          <div><dt>Mogelijkheden</dt><dd>Tijd, budget, seizoen, gezelschap</dd></div>
-          <div><dt>Jij</dt><dd>Interesses, wensen, stemming</dd></div>
-        </dl>
-      </div>
-      <div class="engine">
-        <img src="assets/img/icoon-wit.png" width="216" height="158" alt="" loading="lazy">
-        <h3>Gespecialiseerde app</h3>
-        <p>Mijn kennis en ervaring zitten in de regels van de app. AI legt de verbinding met wat jij zoekt.</p>
-      </div>
-      <div class="out">
-        <h3>Persoonlijk advies</h3>
-        <p>Concreet en direct bruikbaar.</p>
-        <ul class="dash-list">
-          <li>Past écht bij jouw interesses</li>
-          <li>Brengt je op nieuwe ideeën</li>
-          <li>Klaar om op uit te gaan</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="lab" class="section">
   <div class="wrap">
@@ -440,12 +384,24 @@ footer a:hover{color:var(--gold-light)}
   </div>
 </section>
 
-<section class="section bg-white" aria-labelledby="waarom-nu">
+<section id="missie" class="section bg-white">
   <div class="wrap why">
     <div>
-      <h2 id="waarom-nu" class="h2" style="margin-bottom:26px">Hét moment om eigen ideeën tot leven te brengen</h2>
-      <p>De wens om te ondernemen is er altijd geweest. Met AI kan één ondernemer nu bouwen waar eerder een heel team voor nodig was.</p>
-      <p style="margin:0">VantageLabs is een lab om snel te experimenteren, te leren en de beste ideeën uit te bouwen tot producten die mensen echt gebruiken.</p>
+    <h2 class="mission-quote">Kennis, creativiteit en ervaring vormen de basis. AI helpt om er persoonlijk advies van te maken.</h2>
+    <div class="punten">
+      <div class="pillar">
+        <h3>Inspireren</h3>
+        <p>Ideeën waar je zelf misschien nooit aan had gedacht, maar die meteen goed voelen.</p>
+      </div>
+      <div class="pillar">
+        <h3>Verrassen</h3>
+        <p>Suggesties alsof iemand die je goed kent ze voor jou bedacht.</p>
+      </div>
+      <div class="pillar">
+        <h3>Richting geven</h3>
+        <p>Een <em>vantage point</em> is een uitkijkpunt: van daaruit wijs ik je de route die je vanaf de grond niet zag.</p>
+      </div>
+    </div>
     </div>
     <div class="photo">
       <img class="cover" src="assets/img/bergtop-v2-1400.webp"
@@ -456,7 +412,43 @@ footer a:hover{color:var(--gold-light)}
   </div>
 </section>
 
-<section id="over" class="section">
+<section id="aanpak" class="section">
+  <div class="wrap">
+    <div class="split-head">
+      <div>
+        <h2 class="h2">Menselijke expertise en de kracht van AI</h2>
+      </div>
+      <p class="lead">Elke app heeft één specialisme. Ik combineer kennis van dat onderwerp met slimme technologie, zodat het advies klopt en je toch verrast.</p>
+    </div>
+    <div class="flow">
+      <div class="in">
+        <div class="label">Wat erin gaat</div>
+        <dl>
+          <div><dt>Ideeën</dt><dd>Inspiratie, thema's, concepten</dd></div>
+          <div><dt>Locaties</dt><dd>Plekken, routes, verborgen parels</dd></div>
+          <div><dt>Mogelijkheden</dt><dd>Tijd, budget, seizoen, gezelschap</dd></div>
+          <div><dt>Jij</dt><dd>Interesses, wensen, stemming</dd></div>
+        </dl>
+      </div>
+      <div class="engine">
+        <img src="assets/img/icoon-wit.png" width="216" height="158" alt="" loading="lazy">
+        <h3>Gespecialiseerde app</h3>
+        <p>Mijn kennis en ervaring zitten in de regels van de app. AI legt de verbinding met wat jij zoekt.</p>
+      </div>
+      <div class="out">
+        <h3>Persoonlijk advies</h3>
+        <p>Concreet en direct bruikbaar.</p>
+        <ul class="dash-list">
+          <li>Past écht bij jouw interesses</li>
+          <li>Brengt je op nieuwe ideeën</li>
+          <li>Klaar om op uit te gaan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="over" class="section bg-white">
   <div class="wrap about">
     <figure class="portrait">
       <img src="assets/img/portret-640.webp"
@@ -467,6 +459,7 @@ footer a:hover{color:var(--gold-light)}
       <h2>Jean-Michel Poot</h2>
       <div class="role">Oprichter VantageLabs</div>
       <blockquote>“Ik heb altijd al de wens gehad om te ondernemen en mijn eigen ideeën tot leven te brengen. Met VantageLabs combineer ik mijn kennis, expertise, creativiteit en ervaring met de mogelijkheden van AI — om producten te maken die mensen inspireren en verrassen.”</blockquote>
+      <p class="about-lab">Met AI kan één ondernemer nu bouwen waar eerder een heel team voor nodig was. VantageLabs is mijn lab om snel te experimenteren, te leren en de beste ideeën uit te bouwen tot producten die mensen echt gebruiken.</p>
       <div class="btn-row">
         <a class="btn btn-outline" href="https://www.linkedin.com/in/jmpoot/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-outline" href="mailto:info@vantagelabs.nl">info@vantagelabs.nl</a>
